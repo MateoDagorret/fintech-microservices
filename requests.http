@@ -1,0 +1,50 @@
+### Listar clientes
+GET http://localhost:8081/customers
+
+### Consultar cliente
+GET http://localhost:8081/customers/1
+
+### Consultar productos desde customer-service (Feign + Eureka)
+GET http://localhost:8081/customers/1/products
+
+### Crear cliente
+POST http://localhost:8081/customers
+Content-Type: application/json
+
+{
+  "nombre": "Lucía",
+  "apellido": "Pérez",
+  "documento": "40111222",
+  "email": "lucia.perez@example.com"
+}
+
+### Listar productos de un cliente directamente
+GET http://localhost:8082/products/customer/1
+
+### Crear caja de ahorro (customerId debe corresponder a un cliente)
+POST http://localhost:8082/products
+Content-Type: application/json
+
+{
+  "tipo": "CAJA_DE_AHORRO",
+  "customerId": 1,
+  "saldoInicial": 25000.00,
+  "tasaInteres": 30
+}
+
+### Crear cuenta corriente
+POST http://localhost:8082/products
+Content-Type: application/json
+
+{
+  "tipo": "CUENTA_CORRIENTE",
+  "customerId": 1,
+  "saldoInicial": 10000.00,
+  "descubierto": 5000.00
+}
+
+### Depositar
+POST http://localhost:8082/products/1/deposits?amount=1500
+
+### Extraer
+POST http://localhost:8082/products/1/withdrawals?amount=500
