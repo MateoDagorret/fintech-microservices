@@ -1,7 +1,5 @@
 # Ecosistema FinTech de Microservicios
 
-Proyecto integrador de la Diplomatura en Desarrollo de Software FinTech: IA y Microservicios. Parte de `Proyecto-api-fintech`: los antiguos `Usuario` pasan a ser clientes y las cajas de ahorro/cuentas corrientes se administran como productos bancarios en un servicio independiente.
-
 ## Arquitectura
 
 ```text
@@ -38,44 +36,6 @@ Cada aplicación Spring Boot tiene su propio `pom.xml` y puede ejecutarse de man
 - Git.
 - Conexión a Internet en la primera compilación para descargar Maven y dependencias.
 - Una cuenta Git (por ejemplo, GitHub) para publicar este repositorio y que Config Server lea los YAML remotos.
-
-Se usa H2 en memoria en ambos servicios de negocio para que el proyecto pueda ejecutarse sin instalar MySQL. Los datos de prueba se cargan automáticamente al iniciar cada servicio si su base está vacía. Los importes monetarios se modelan con `BigDecimal`. Como no se utiliza MySQL en esta versión, no hay credenciales de MySQL que configurar ni contraseñas reales dentro de los YAML.
-
-## Configuración obligatoria del repositorio remoto
-
-1. Subí **la carpeta raíz completa** a un repositorio Git remoto (por ejemplo, GitHub), incluyendo `config-repo/`.
-2. En la terminal desde la carpeta raíz, antes de iniciar Config Server, definí la URL del repositorio:
-
-   **Windows PowerShell**
-   ```powershell
-   $env:CONFIG_GIT_URI = "https://github.com/TU_USUARIO/TU_REPOSITORIO.git"
-   ```
-
-   **Git Bash / Linux / macOS**
-   ```bash
-   export CONFIG_GIT_URI="https://github.com/TU_USUARIO/TU_REPOSITORIO.git"
-   ```
-
-3. La rama configurada por defecto es `main`. Si usás otra, definí también `CONFIG_GIT_BRANCH` con el nombre exacto de esa rama.
-4. El repositorio puede ser público para evitar credenciales. No subas contraseñas ni tokens al repositorio. En este proyecto no hacen falta credenciales de base de datos.
-
-Config Server utiliza `search-paths: config-repo`, por lo que busca allí `application.yml`, `customer-service.yml` y `product-service.yml`. Los archivos deben estar confirmados (commit) y subidos (push) al remoto antes de pedir la configuración.
-
-## Compilar
-
-Desde la carpeta raíz:
-
-```bash
-./mvnw clean package
-```
-
-En Windows:
-
-```powershell
-.\mvnw.cmd clean package
-```
-
-También se puede compilar una aplicación individual con `./mvnw -pl customer-service package` (o reemplazar por `product-service`, `eureka-server` o `config-server`).
 
 ## Orden de arranque
 
